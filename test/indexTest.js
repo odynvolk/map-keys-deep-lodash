@@ -172,3 +172,106 @@ describe(".mapKeysDeep()", () => {
     });
   });
 });
+
+describe("v1 hardening", () => {
+  const identity = (value, key) => key;
+
+  it("should terminate on circular objects and reuse the output", () => {
+    const a = {x: 1};
+    a.self = a;
+
+    const result = mapKeysDeep(a, identity);
+
+    expect(result.x).to.equal(1);
+    expect(result.self).to.equal(result);
+  });
+
+  it("should terminate on circular arrays and reuse the output", () => {
+    const arr = [1];
+    arr.push(arr);
+
+    const result = mapKeysDeep(arr, identity);
+
+    expect(result[0]).to.equal(1);
+    expect(result[1]).to.equal(result);
+  });
+
+  it("should map a shared reference to the same output object", () => {
+    const s = {n: 1};
+
+    const result = mapKeysDeep({p: s, q: s}, identity);
+
+    expect(result.p).to.equal(result.q);
+  });
+
+  it("should throw TypeError when callback is missing", () => {
+    expect(() => mapKeysDeep({a: 1})).to.throw(TypeError, /callback must be a function/);
+  });
+
+  it("should throw TypeError when callback is not a function", () => {
+    expect(() => mapKeysDeep({a: 1}, 42)).to.throw(TypeError, /callback must be a function/);
+  });
+
+  it("should throw TypeError for null input before early-return", () => {
+    expect(() => mapKeysDeep(null)).to.throw(TypeError, /callback must be a function/);
+  });
+
+  it("should map objects inside arrays", () => {
+    const result = mapKeysDeep({x: [{a: 1}]}, (value, key) => `${key}2`);
+
+    expect(result).to.eql({x2: [{a2: 1}]});
+  });
+
+  it("should map objects in a top-level array", () => {
+    const result = mapKeysDeep([{a: 1}], (value, key) => `${key}2`);
+
+    expect(result).to.eql([{a2: 1}]);
+  });
+
+  it("should not mutate the input", () => {
+    const input = {a: {b: [1, {c: 2}]}, d: new Date("2020-01-01").toISOString()};
+    const clone = JSON.parse(JSON.stringify(input));
+
+    mapKeysDeep(input, identity);
+
+    expect(input).to.eql(clone);
+  });
+
+  it("should keep last-writer-wins on key collisions", () => {
+    expect(mapKeysDeep({a: 1, b: 2}, () => "b")).to.eql({b: 2});
+  });
+
+  it("should map keys of a null-prototype object", () => {
+    const input = Object.create(null);
+    input.a = 1;
+
+    expect(mapKeysDeep(input, (value, key) => `${key}2`)).to.eql({a2: 1});
+  });
+
+  it("should return empty object for falsy top-level values", () => {
+    expect(mapKeysDeep(0, identity)).to.eql({});
+    expect(mapKeysDeep("", identity)).to.eql({});
+    expect(mapKeysDeep(false, identity)).to.eql({});
+    expect(mapKeysDeep(NaN, identity)).to.eql({});
+  });
+
+  it("should preserve nested Date by reference", () => {
+    const d = new Date();
+
+    expect(mapKeysDeep({when: d}, identity).when).to.equal(d);
+  });
+
+  it("should pass through an own __proto__ key without polluting prototypes", () => {
+    const input = JSON.parse("{\"a\": {\"__proto__\": \"pwned\"}}");
+
+    const result = mapKeysDeep(input, identity);
+
+    expect(Object.prototype.hasOwnProperty.call(result.a, "__proto__")).to.equal(true);
+    expect({}.pwned).to.equal(undefined);
+  });
+
+  it("should keep the deprecated third-arg flag working", () => {
+    expect(mapKeysDeep("hi", identity, true)).to.equal("hi");
+    expect(mapKeysDeep(null, identity, true)).to.equal(null);
+  });
+});
