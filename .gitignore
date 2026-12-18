@@ -40,3 +40,6 @@ Thumbs.db
 node_modules
 .idea
 .eslintcache
+# Build output (no longer built; kept ignored for safety)
+lib/
+coverage/
