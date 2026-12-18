@@ -36,7 +36,7 @@ mapKeysDeep({a: "b", c: "d", e: {c: "f", g: {c: "h"}}}, (value, key) => {
 * Non-plain objects (Date, Map, Set, class instances) pass through by reference, they are not cloned.
 * Symbol keys are dropped (lodash maps string keys only).
 * Duplicate mapped keys are last-writer-wins.
-* Primitives and falsy top-level inputs return `{}`.
+* String, number, boolean and falsy top-level inputs return `{}`; functions, symbols and bigints pass through unchanged.
 * Output key order may put integer-like keys first.
 
 ## Related projects

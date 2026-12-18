@@ -274,4 +274,40 @@ describe("v1 hardening", () => {
     expect(mapKeysDeep("hi", identity, true)).to.equal("hi");
     expect(mapKeysDeep(null, identity, true)).to.equal(null);
   });
+
+  it("should pass through bigint and symbol top-level inputs unchanged", () => {
+    const big = 10n;
+    const sym = Symbol("s");
+
+    expect(mapKeysDeep(big, identity)).to.equal(big);
+    expect(mapKeysDeep(sym, identity)).to.equal(sym);
+  });
+
+  it("should preserve sparse array holes", () => {
+    const sparse = new Array(3);
+    sparse[0] = 1;
+    sparse[2] = 3;
+
+    const result = mapKeysDeep(sparse, identity);
+
+    expect(result.length).to.equal(3);
+    expect(0 in result).to.equal(true);
+    expect(1 in result).to.equal(false);
+    expect(2 in result).to.equal(true);
+  });
+
+  it("should put integer-like output keys first", () => {
+    const result = mapKeysDeep({b: 1, a: 2}, (value, key) => key === "b" ? "0" : "1");
+
+    expect(Object.keys(result)).to.eql(["0", "1"]);
+  });
+
+  it("should return a plain Array for Array subclass input", () => {
+    class OddArray extends Array {}
+
+    const result = mapKeysDeep(new OddArray({a: 1}), identity);
+
+    expect(result.constructor).to.equal(Array);
+    expect(result[0]).to.eql({a: 1});
+  });
 });
