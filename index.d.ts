@@ -1,4 +1,5 @@
-type MapKeysDeepCallback = (value: any, key: string, object: any) => string;
+// Deep key renaming is not expressible in the type system, so the result is `any`.
+type MapKeysDeepCallback = (value: unknown, key: string, object: object) => PropertyKey;
 
 /**
  * Map/rename object keys recursively using lodash.

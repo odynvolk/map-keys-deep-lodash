@@ -267,7 +267,18 @@ describe("v1 hardening", () => {
     const result = mapKeysDeep(input, identity);
 
     expect(Object.prototype.hasOwnProperty.call(result.a, "__proto__")).to.equal(true);
+    expect(Object.getPrototypeOf(result.a)).to.equal(Object.prototype);
     expect({}.pwned).to.equal(undefined);
+  });
+
+  it("should re-key the object value under an own __proto__ key", () => {
+    const input = JSON.parse("{\"a\": {\"__proto__\": {\"c\": 1}}}");
+
+    const result = mapKeysDeep(input, (value, key) => key === "c" ? "z" : key);
+
+    expect(Object.getPrototypeOf(result.a)).to.equal(Object.prototype);
+    expect(Object.getOwnPropertyDescriptor(result.a, "__proto__").value).to.eql({z: 1});
+    expect({}.z).to.equal(undefined);
   });
 
   it("should keep the deprecated third-arg flag working", () => {
