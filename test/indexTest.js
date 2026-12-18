@@ -1,6 +1,6 @@
 const {URL} = require("url");
 
-const mapKeysDeep = require("../lib/index");
+const mapKeysDeep = require("../src/index");
 
 describe(".mapKeysDeep()", () => {
   describe("valid mappings", () => {

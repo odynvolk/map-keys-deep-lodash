@@ -3,5 +3,6 @@
   "package": "./package.json",
   "timeout": 2000,
   "reporter": "dot",
-  "recursive": true
+  "recursive": true,
+  "require": ["./test/helpers/setup.js"]
 }
