@@ -57,10 +57,10 @@ const stylisticRules = {
 };
 
 export default [
-  {ignores: ["lib/", "node_modules/"]},
+  {ignores: ["lib/", "node_modules/", "coverage/", "tmp/"]},
+  js.configs.recommended,
   {
     files: ["**/*.js"],
-    ...js.configs.recommended,
     plugins: {"@stylistic": stylistic},
     languageOptions: {
       ecmaVersion: "latest",

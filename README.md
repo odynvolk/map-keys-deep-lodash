@@ -4,7 +4,7 @@
 Sometimes we need to map keys from an object recursively. map-keys-deep-lodash solves this and uses only lodash as external
 dependency.
 
-The module is plain CommonJS with lodash as its only dependency. Requires Node.js 18 or newer.
+The module is plain CommonJS with lodash as its only dependency. Requires Node.js 20 or newer.
 
 ## Install
 
