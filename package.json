@@ -13,9 +13,12 @@
   },
   "license": "MIT",
   "files": [
-    "src/index.js"
+    "src/index.js",
+    "index.d.ts"
   ],
   "main": "src/index.js",
+  "types": "index.d.ts",
+  "sideEffects": false,
   "engines": {
     "node": ">=20"
   },
