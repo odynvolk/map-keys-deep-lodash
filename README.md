@@ -29,6 +29,17 @@ mapKeysDeep({a: "b", c: "d", e: {c: "f", g: {c: "h"}}}, (value, key) => {
 //=> {a: "b", zzz: "d", e: {zzz: "f", g: {zzz: "h"}}}
 ```
 
+## Behavior notes
+
+* Callback is required; a non-function `cb` throws a `TypeError`. It receives `(value, key, object)`.
+* Circular inputs are supported: shared and circular references resolve to the same output object.
+* Non-plain objects (Date, Map, Set, class instances) pass through by reference, they are not cloned.
+* Symbol keys are dropped (lodash maps string keys only).
+* Arrays copy indexed elements only: holes are preserved, `Array` subclasses become plain Arrays and non-index array properties are dropped.
+* Duplicate mapped keys are last-writer-wins.
+* String, number, boolean and falsy top-level inputs return `{}`; functions, symbols and bigints pass through unchanged.
+* Output key order may put integer-like keys first.
+
 ## Related projects
 
 * [lodash](https://github.com/lodash/lodash): The only external dependency. [more](https://github.com/lodash/lodash)
