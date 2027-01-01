@@ -1,3 +1,6 @@
+# v3.0.0
+- **Breaking:** Lodash is now a peer dependency (`>=4.17.21 <=4.18.1`) instead of a direct dependency; consumers must install a compatible version.
+
 # v2.0.0
 - **Breaking:** calls without a function callback now throw `TypeError`; previously they returned `{}` or an identity-mapped deep copy via lodash shorthands.
 - Output arrays are always plain `Array`s; for `Array` subclass inputs the species constructor is dropped, as are non-index own array properties (indexed elements and holes are preserved).

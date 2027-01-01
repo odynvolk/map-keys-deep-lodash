@@ -1,17 +1,17 @@
 # map-keys-deep-lodash
 > Map/rename keys recursively
 
-Sometimes we need to map keys from an object recursively. map-keys-deep-lodash solves this and uses only lodash as external
-dependency.
+Sometimes we need to map keys from an object recursively. map-keys-deep-lodash solves this and uses lodash as a peer dependency.
 
-The module is plain CommonJS with lodash as its only dependency. Requires Node.js 20 or newer.
+The module is plain CommonJS with lodash as its peer dependency. Requires Node.js 20 or newer.
+Consumers must provide a compatible Lodash version (`>=4.17.21 <=4.18.1`).
 
 ## Install
 
-Install with [npm](https://www.npmjs.com/)
+Install with [npm](https://www.npmjs.com/) and provide the required Lodash peer:
 
 ```sh
-$ npm i map-keys-deep-lodash --save
+$ npm i map-keys-deep-lodash "lodash@>=4.17.21 <=4.18.1" --save
 ```
 
 ## Usage
@@ -42,11 +42,11 @@ mapKeysDeep({a: "b", c: "d", e: {c: "f", g: {c: "h"}}}, (value, key) => {
 
 ## Related projects
 
-* [lodash](https://github.com/lodash/lodash): The only external dependency. [more](https://github.com/lodash/lodash)
+* [lodash](https://github.com/lodash/lodash): The only external peer dependency. [more](https://github.com/lodash/lodash)
 
 ## Running tests
 
-Install dev dependencies:
+Install dev dependencies, including Lodash:
 
 ```sh
 $ npm i -d && npm test
